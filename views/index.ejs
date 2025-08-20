@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= data.nome %> | Portfólio de <%= data.especialidade %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://kit.fontawesome.com/c6f991f893.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <%- include('partials/_header.ejs', { data: data }) %>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1><%= data.nome %></h1>
+            <h2><%= data.especialidade %></h2>
+            <p class="slogan"><%= data.slogan %></p>
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn primary">Veja meus projetos</a>
+                <a href="/curriculo/DanielyEvellin_Curriculo_Backend.pdf" class="btn secondary" download>Baixe meu currículo</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="<%= data.fotoUrl %>" alt="Foto de <%= data.nome %>">
+        </div>
+    </section>
+
+    <section id="about-me">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre Mim</h2>
+            </div>
+            <div class="about-content">
+                <p><%= data.sobreMim %></p>
+            </div>
+            <div class="skills-wrapper">
+                <div class="skills-column">
+                    <h4>Habilidades Técnicas</h4>
+                    <ul class="skills-list">
+                        <% if (data.hardSkills.linguagens && data.hardSkills.linguagens.length > 0) { %>
+                            <li><strong>Linguagens:</strong> <%= data.hardSkills.linguagens.join(', ') %></li>
+                        <% } %>
+                        <% if (data.hardSkills.backend && data.hardSkills.backend.length > 0) { %>
+                            <li><strong>Back-end:</strong> <%= data.hardSkills.backend.join(', ') %></li>
+                        <% } %>
+                        <% if (data.hardSkills.frontend && data.hardSkills.frontend.length > 0) { %>
+                            <li><strong>Front-end:</strong> <%= data.hardSkills.frontend.join(', ') %></li>
+                        <% } %>
+                        <% if (data.hardSkills.bancoDados && data.hardSkills.bancoDados.length > 0) { %>
+                            <li><strong>Bancos de Dados:</strong> <%= data.hardSkills.bancoDados.join(', ') %></li>
+                        <% } %>
+                        <% if (data.hardSkills.versionamento && data.hardSkills.versionamento.length > 0) { %>
+                            <li><strong>Versionamento:</strong> <%= data.hardSkills.versionamento.join(', ') %></li>
+                        <% } %>
+                        <% if (data.hardSkills.testes && data.hardSkills.testes.length > 0) { %>
+                            <li><strong>Testes:</strong> <%= data.hardSkills.testes.join(', ') %></li>
+                        <% } %>
+                    </ul>
+                </div>
+                <div class="skills-column">
+                    <h4>Habilidades Comportamentais</h4>
+                    <ul class="tags-list">
+                        <% data.softSkills.forEach(skill => { %>
+                            <li><%= skill %></li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiences">
+        <div class="container">
+            <div class="section-title">
+                <h2>Experiências</h2>
+            </div>
+            <div class="experiences-list">
+                <% data.experiencias.forEach(exp => { %>
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3><%= exp.titulo %></h3>
+                            <span class="experience-period"><%= exp.periodo %></span>
+                        </div>
+                        <p class="experience-type"><%= exp.tipo %></p>
+                        <p class="experience-description"><%= exp.descricao %></p>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h3>Meus Projetos</h3>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <% data.projetos.forEach(projeto => { %>
+                    <div class="project-card">
+                        <div class="project-info">
+                            <h4><%= projeto.titulo %></h4>
+                            <p><%= projeto.descricao %></p>
+                            <p class="tech-list">
+                                <% projeto.tecnologias.forEach(tech => { %>
+                                    <span class="tech-tag"><%= tech %></span>
+                                <% }); %>
+                            </p>
+                            <div class="project-links">
+                                <a href="<%= projeto.liveUrl %>" target="_blank" class="btn primary">Ver Projeto</a>
+                                <a href="<%= projeto.githubUrl %>" target="_blank" class="btn secondary">Código</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+            <button class="carousel-btn prev-btn">&lt;</button>
+            <button class="carousel-btn next-btn">&gt;</button>
+        </div>
+    </section>
+
+<section id="contact">
+        <h3>Entre em Contato</h3>
+        <p>Estou aberta a novas oportunidades e parcerias. Vamos conversar!</p>
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/daniely-vasconcelos-b86412188/" target="_blank" class="contact-btn">LinkedIn</a>
+            <a href="https://github.com/danielyvasconcelos" target="_blank" class="contact-btn">GitHub</a>
+            <a href="https://instagram.com/danielyvasconcelos_" target="_blank" class="contact-btn">Instagram</a>
+            <a href="mailto:contato.danielyvasconcelos@gmail.com" class="contact-btn">E-mail</a>
+        </div>
+    </section>
+
+    <%- include('partials/_footer.ejs', { data: data }) %>
+    <script src="/js/script.js"></script>
+</body>
+</html>
