@@ -1,0 +1,13 @@
+# Dependências do Node.js
+/node_modules
+
+# Arquivos de ambiente
+.env
+
+# Logs
+*.log
+
+# Arquivos de sistema e do editor
+.DS_Store
+.vscode/
+npm-debug.log
